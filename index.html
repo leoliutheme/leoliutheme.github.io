@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Leo Liu</title>
+<meta name="claude:search" content="Minimal white portfolio site for a mechanical design graduate in Richmond, BC. Opens on a steel axial fan in 3D that you can drag to turn, then a portrait, four projects with line drawings, a wall panel demo with sliders, work history, skills and an email contact.">
+<meta name="description" content="Leo Liu, B.Sc. Mechanical Engineering. Mechanical design, engineering calculations and project support in Richmond, BC.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<style>
+:root{color-scheme:light;--ink:#171514;--mute:#6f6a66;--mist:#f5f4f2;--hair:#e3e0dc;--br:#8a7256}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}h3{font-size:clamp(25px,3vw,36px);line-height:1.14}
+p,ul,dl,dd,figure{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--br);outline-offset:4px}
+.in{max-width:1120px;margin:auto;padding-inline:clamp(20px,5vw,48px)}.sec{padding-block:clamp(72px,11vw,148px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 28px;border:1px solid var(--ink);border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.btn.o{background:none;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#ffffffe0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #1715140f}
+nav .in{display:flex;align-items:center;gap:clamp(16px,3vw,34px);height:54px;font-size:15px}
+nav a{text-decoration:none;line-height:44px;color:var(--mute)}nav a:hover{color:var(--ink)}nav a:first-child{margin-right:auto;color:var(--ink);font-weight:600;font-size:17px}
+.hero{text-align:center;padding-top:clamp(44px,7vh,84px);overflow:clip}
+h1{font-size:clamp(58px,10vw,124px);line-height:1;letter-spacing:-.045em}
+.hero p{font-size:clamp(19px,2.2vw,25px);line-height:1.42;color:var(--mute);max-width:29em;margin:20px auto 0;text-wrap:balance}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+#fan{position:relative;height:clamp(350px,60vh,640px);margin-top:clamp(18px,3vh,36px);cursor:grab;touch-action:pan-y;outline-offset:-6px}#fan:active{cursor:grabbing}
+#fan::after{content:"";position:absolute;left:50%;bottom:0;width:min(420px,70%);height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,#17151426,#0000)}
+#fan>*{position:absolute;inset:0;width:100%;height:100%}#fan img{object-fit:contain}#fan.on img{display:none}
+.hint{font-size:14px!important;margin-top:14px!important;padding-bottom:clamp(36px,6vw,72px)}
+</style>
+<nav aria-label="Main"><div class="in"><a href="#top">Leo Liu</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top"><div class="in"><h1>Leo Liu</h1>
+<p>I design mechanical equipment, run the calculations behind it, and follow it into the shop and onto site.</p>
+<div class="act"><a class="btn" href="#projects">See projects</a><!--cv--><a class="btn o" href="Leo_Liu_Resume.pdf">Resume (PDF)</a><!--/cv--></div></div>
+<div id="fan" tabindex="0" role="img" aria-label="Steel axial fan in 3D. Drag or use the left and right arrow keys to turn it."><img src="fan.webp" alt=""></div>
+<p class="hint">Drag to turn. A generic axial fan, modelled for this site.</p></header>
+
+<style>
+#about{background:var(--mist)}
+#about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,7vw,96px);align-items:center}
+#about img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+#about p{margin-top:22px;color:var(--mute);font-size:clamp(17px,1.7vw,20px)}
+@media(max-width:700px){#about .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="sec"><div class="in"><img src="leo.jpg" width="1200" height="1468" alt="Leo Liu, smiling with arms crossed, in a black suit jacket and white shirt">
+<div><h2>From drawing to installed.</h2><p>I hold a B.Sc. in Mechanical Engineering from the University of Saskatchewan and design industrial freezers in Richmond, BC. Before that I coordinated commercial fit-outs and worked on site installing kitchen exhaust.</p><p>I am working toward P.Eng. registration in British Columbia.</p></div></div></section>
+
+<style>
+.head{text-align:center}.head p{color:var(--mute);max-width:34em;margin:18px auto 0}
+article{margin-top:clamp(64px,9vw,120px)}
+.txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px clamp(28px,6vw,80px);margin-top:clamp(26px,3.4vw,42px)}
+.at{color:var(--mute);font-size:15px;margin-top:10px}
+.txt ul{list-style:none;padding:0;margin-top:20px}.txt li{padding:12px 0;border-top:1px solid var(--hair);color:var(--mute)}
+figure{background:var(--mist);padding:clamp(18px,5vw,64px) clamp(12px,5vw,64px)}
+svg{display:block;width:100%;max-width:700px;height:auto;margin:auto}
+svg text{font:500 16px -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Inter,Arial,sans-serif;fill:var(--mute)}
+.l{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}.w{fill:#fff;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.t{fill:none;stroke:var(--ink);stroke-width:.6}.b{fill:none;stroke:var(--br);stroke-width:2;marker-end:url(#a)}svg .bt{fill:var(--br)}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,4vw,40px);padding-top:18px;font-size:14px;max-width:700px;margin:auto}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+@media(max-width:700px){.txt{grid-template-columns:minmax(0,1fr)}figure{margin-inline:-20px}}
+</style>
+<section id="projects" class="sec"><div class="in"><div class="head"><h2>Projects</h2><p>Drawings and numbers here are generic samples made for this site, not employer or client documents.</p></div>
+
+<article><figure><svg viewBox="0 0 480 350" role="img" aria-label="Section through a commercial kitchen showing hood, exhaust duct, roof fan and make-up air">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a7256"/></marker></defs>
+<path class="l" d="M10 330H470M10 92H140M190 92H352M398 92H470M10 104H140M190 104H352M398 104H470"/>
+<path class="w" d="M140 180V72H190V180"/><path class="w" d="M126 72H204L196 40H134zM146 40 154 28H176L184 40z"/>
+<path class="w" d="M70 180H260L272 218H58z"/><path class="t" d="M58 218H272M92 196H238"/>
+<path class="w" d="M80 268H250V330H80zM80 284H250"/><path class="l" d="M98 268v-7h34v7M150 268v-7h34v7M202 268v-7h34v7M100 298h36v22h-36zM148 298h36v22h-36zM196 298h36v22h-36z"/>
+<path class="w" d="M326 44H424V92H326zM352 92H398V160H352zM336 160H414V174H336z"/><path class="t" d="M338 54v28M346 54v28M354 54v28"/>
+<path class="b" d="M115 252Q120 236 136 224"/><path class="b" d="M215 252Q210 236 194 224"/><path class="b" d="M165 170V116"/><path class="b" d="M375 104V146"/><path class="b" d="M350 188Q330 226 286 236"/>
+<text x="214" y="58">Exhaust fan</text><text x="282" y="206">Hood</text><text x="60" y="150">Duct</text><text x="318" y="32">Make-up air</text><text x="264" y="312">Cooking line</text></svg></figure><div class="txt"><div><h3>Commercial kitchen exhaust</h3><div class="at">HL Contracting, 2025 to 2026</div></div>
+<div><p>As project coordinator on commercial interior fit-outs, I went to site regularly with the HVAC tradesman and helped install kitchen hoods and exhaust fans.</p>
+<ul><li>Learned how hood, duct route, roof fan and make-up air have to work as one system.</li><li>Read engineering and architectural drawings and prepared supplementary ones to keep work moving.</li><li>Scheduled the trades around each other and documented scope changes with clients.</li></ul></div></div></article>
+
+<article><figure><svg viewBox="0 0 480 350" role="img" aria-label="Simplified section of a spiral freezer with belt tiers, fan and coil"><g id="spiral"></g></svg></figure><div class="txt"><div><h3>Industrial freezer units</h3><div class="at">Food Process Solutions, 2026 to present</div></div>
+<div><p>I draw complete food-processing freezers: spiral, tunnel and fryer lines, on projects above $1M.</p>
+<ul><li>Full part, assembly and general arrangement drawings with dozens of sub-assemblies.</li><li>Welded stainless and sheet-metal enclosures, frames and air baffles, sized to the real load and span.</li><li>Sealing, drainage and thermal contraction worked into the details.</li><li>Shop and site visits to find why something does not fit, then correct the drawing.</li></ul></div></div></article>
+
+<article><figure><svg viewBox="0 0 480 325" role="img" aria-label="Sample chart: air cools from minus 30 to minus 34 degrees while refrigerant evaporates at minus 40, giving a log mean temperature difference of 7.8 kelvin"><g id="lmtd"></g></svg></figure><div class="txt"><div><h3>Coil performance calculator</h3><div class="at">Food Process Solutions, 2026</div></div>
+<div><p>An Excel tool for ammonia (R717) pumped coils. Pick a coil, the air entering it and the suction temperature, and it works out the air leaving, the capacity and the refrigerant pressure drop.</p>
+<ul><li>Built from heat transfer and two-phase flow theory, solved by iteration.</li><li>Leaving air temperature came within about 1 K of the vendor's selection software.</li><li>Also built a spreadsheet for belt take-up travel and weight on spiral freezers.</li></ul></div></div></article>
+
+<article><figure><svg viewBox="0 0 480 300" role="img" aria-label="Wall panel that redraws from the sliders"><g id="panel"></g></svg>
+<div class="ctl"><label for="pw">Width <span id="ow"></span><input id="pw" type="range" min="96" max="240" step="6" value="180"></label><label for="ph">Height <span id="oh"></span><input id="ph" type="range" min="90" max="132" step="6" value="114"></label><label for="pn">Doors <span id="on"></span><input id="pn" type="range" min="1" max="4" value="3"></label></div></figure><div class="txt"><div><h3>CAD automation</h3><div class="at">AutoCAD plug-ins and Inventor iLogic, 2026</div></div>
+<div><p>Repeated parts should not be redrawn by hand. I set out the design rules and use AI coding tools to turn them into plug-ins that draw from a few inputs. Move the sliders to try the idea on a sample wall panel.</p>
+<ul><li>Sheet-metal access doors and framed openings in AutoCAD.</li><li>Freezer enclosures and shafts as parametric models in Inventor.</li></ul></div></div></article>
+</div></section>
+
+<style>
+#experience{background:var(--mist)}
+.job{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 40px;padding-block:28px;border-top:1px solid var(--hair)}
+.job:first-of-type{margin-top:clamp(36px,5vw,64px)}.job span,.job p{color:var(--mute)}.job b{font-weight:600;font-size:21px;line-height:1.3;display:block;letter-spacing:-.01em}.job p{margin-top:8px;max-width:38em}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,56px) clamp(28px,7vw,96px);margin-top:clamp(36px,5vw,64px)}
+dt{font-weight:600;font-size:21px;letter-spacing:-.01em}dd{margin-top:8px;color:var(--mute)}
+@media(max-width:700px){dl{grid-template-columns:minmax(0,1fr)}}
+#contact{border-top:1px solid var(--hair);text-align:center}
+.mail{display:inline-block;margin-top:20px;font-size:clamp(20px,3.2vw,32px);text-decoration-thickness:1px;text-underline-offset:8px;line-height:48px}#contact p{color:var(--mute);margin-top:10px}
+</style>
+<section id="experience" class="sec"><div class="in"><h2>Experience</h2><div id="jobs"></div></div></section>
+<section id="skills" class="sec"><div class="in"><h2>Skills</h2><dl>
+<div><dt>Design and drafting</dt><dd>AutoCAD, SolidWorks and Inventor. Part, assembly and fabrication drawings, sheet metal, welded stainless, revision control.</dd></div>
+<div><dt>Engineering calculations</dt><dd>Heat transfer, fluid flow, refrigeration coils, structural sizing, Ansys, and calculation tools in Excel.</dd></div>
+<div><dt>Projects and cost</dt><dd>Estimating, material take-offs, BOMs, subcontractor bids, scheduling, scope changes, Dynamics NAV.</dd></div>
+<div><dt>Shop, site and languages</dt><dd>Fit-up troubleshooting, root cause analysis, installation support. Fluent in English and Mandarin.</dd></div>
+</dl></div></section>
+<footer id="contact" class="sec"><div class="in"><h2>Get in touch</h2><a class="mail" href="mailto:leo010723@gmail.com">leo010723@gmail.com</a><p>Richmond, British Columbia</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+$('jobs').innerHTML=[
+['Apr 2026 to present','Mechanical Designer','Food Process Solutions, Richmond, BC','Freezer design, engineering calculations, BOM and ERP data, drawing revisions alongside professional engineers, and shop and site support.'],
+['Feb 2025 to Apr 2026','Project Coordinator & Planner','HL Contracting, Calgary, AB','Commercial fit-outs from bid through construction. Managed bids from more than 100 subcontractors, schedules, trade sequencing and supplementary drawings.'],
+['May to Dec 2024','Mechanical Engineering Intern','Harbin Electric Machinery, Harbin, China','Failure analysis on industrial motors, and performance testing of motors and pumps against specification.'],
+['May to Dec 2023','Mechanical Engineering Intern','Qingyuan Water Treatment, Jiyuan, China','Planned 80 maintenance work orders a week for pumps, blowers, valves and piping, for a team of 12 technicians.'],
+['May to Sep 2022','Project Engineer Intern','City of Saskatoon, Saskatoon, SK','Mechanical support for municipal water and wastewater plants: pumps, piping, bid packages and close-out records.'],
+['May 2023','B.Sc. Mechanical Engineering','University of Saskatchewan',"Dean's List 2020/2021."]
+].map(j=>`<div class="job"><span>${j[0]}</span><div><b>${j[1].replace('&','&amp;')}</b><span>${j[2]}</span><p>${j[3]}</p></div></div>`).join('');
+
+let s='<path class="w" d="M20 44H460V310H20z"/><path class="t" d="M28 52H452V302H28z"/><path class="w" d="M146 76H194V288H146z"/>';
+for(let i=0;i<8;i++){const y=274-i*25;s+=`<path class="l" d="M70 ${y}A100 13 0 0 0 270 ${y}"/><path class="t" d="M70 ${y}A100 13 0 0 1 270 ${y}"/>`}
+s+='<path class="l" d="M4 281H92M250 99H476" stroke-width="2.4"/><circle class="w" cx="314" cy="190" r="27"/><path class="l" d="M314 190q-6-20 8-23M314 190q20-6 23 8M314 190q6 20-8 23M314 190q-20 6-23-8"/><path class="w" d="M366 116H410V288H366z"/>';
+for(let y=126;y<286;y+=10)s+=`<path class="t" d="M366 ${y}H410"/>`;
+s+='<path class="b" d="M432 240H416"/><path class="b" d="M360 160H338"/><path class="b" d="M284 220H262"/><path class="t" d="M170 34V76M314 34V163M388 34V116"/><text x="126" y="26">Belt tiers</text><text x="296" y="26">Fan</text><text x="370" y="26">Coil</text><text x="4" y="336">Product in</text><text x="476" y="336" text-anchor="end">Product out</text>';
+$('spiral').innerHTML=s;
+
+const X=v=>70+v*330,Y=t=>40+(-28-t)*18.5,p=[];
+for(let i=0;i<=30;i++){const v=i/30;p.push(X(v).toFixed(1)+' '+Y(-40+10*Math.pow(.6,v)).toFixed(1))}
+let c='';for(const t of[-30,-35,-40])c+=`<path class="t" opacity=".25" d="M70 ${Y(t)}H400"/><text x="60" y="${Y(t)+6}" text-anchor="end">−${-t}</text>`;
+c+=`<path class="l" d="M70 30V284H410"/><path d="M${p.join('L')}V${Y(-40)}H70z" fill="#8a7256" opacity=".1"/><path d="M${p.join('L')}" class="l" stroke-width="2.4"/><path d="M70 ${Y(-40)}H400" fill="none" stroke="#8a7256" stroke-width="2.4"/><text x="408" y="${Y(-34)+6}">−34</text><text x="210" y="${Y(-31.2)-26}">Air</text><text x="80" y="${Y(-40)-10}" class="bt">Refrigerant evaporating</text><text x="235" y="${Y(-36.3)}" text-anchor="middle" style="font-size:24px;font-weight:600">LMTD 7.8 K</text><text x="235" y="314" text-anchor="middle">Distance through the coil</text><text x="4" y="20">°C</text>`;
+$('lmtd').innerHTML=c;
+
+const dr=()=>{const w=+$('pw').value,h=+$('ph').value,n=Math.min(+$('pn').value,Math.floor((w-8)/40)),k=Math.min(370/240,210/132),W=w*k,H=h*k,x=(480-W)/2+16,y=246-H,dw=26*k,dh=68*k,g=(W-n*dw)/(n+1);
+let o=`<path class="w" d="M${x} ${y}h${W}v${H}h${-W}z"/>`;
+for(let i=0;i<n;i++){const a=x+g+i*(dw+g),b=y+H-dh-8*k;o+=`<path class="l" d="M${a-3} ${b-3}h${dw+6}v${dh+6}h${-dw-6}z"/><path class="t" d="M${a} ${b}h${dw}v${dh}h${-dw}z"/><circle cx="${a+dw-7}" cy="${b+dh/2}" r="2.6" fill="#8a7256"/>`}
+o+=`<path d="M${x} ${y+H+8}v18M${x+W} ${y+H+8}v18M${x} ${y+H+18}h${W}M${x-8} ${y}h-18M${x-8} ${y+H}h-18M${x-18} ${y}v${H}" fill="none" stroke="#8a7256" stroke-width="1.5"/><text class="bt" x="${x+W/2}" y="${y+H+42}" text-anchor="middle">${w}"</text><text class="bt" transform="translate(${x-26} ${y+H/2}) rotate(-90)" text-anchor="middle">${h}"</text>`;
+$('panel').innerHTML=o;$('ow').textContent=w+'"';$('oh').textContent=h+'"';$('on').textContent=n+(n<+$('pn').value?' (max)':'')};
+for(const i of['pw','ph','pn'])$(i).addEventListener('input',dr);dr();
+}</script>
+<script src="three.min.js"></script><script src="fan.js"></script>
+</body></html>
