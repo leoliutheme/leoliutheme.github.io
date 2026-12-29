@@ -62,7 +62,7 @@ function start() { return starting || (starting = begin()); }
 async function begin() {
   try {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts/fonts.css'; const css = new Promise(r => { l.onload = l.onerror = r; }); document.head.append(l);
-    if (!window.THREE) await script('three.min.js'); await script('cake3d.js'); await Promise.race([css, new Promise(r => setTimeout(r, 3000))]); await fonts(S.items);
+    if (!window.THREE) await script('three.min.js?v=912bc7c1'); await script('cake3d.js?v=1375e0b2'); await Promise.race([css, new Promise(r => setTimeout(r, 3000))]); await fonts(S.items);
     const box = inDesign ? $('stage') : $('show'); box.prepend(cv); Cake3D.init(cv); thumbs = Cake3D.thumbs();
     Cake3D.set(S, imgs); Cake3D.all(); ready = true; mount(); draw(); $('wait').hidden = true; const p = $('show').querySelector('img'); p.style.opacity = 0;
   } catch (e) { console.error(e); $('waitt').textContent = 'The 3D view did not open. Refresh the page or try another browser.'; cv.remove(); }
