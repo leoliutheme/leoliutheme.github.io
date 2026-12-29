@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Leo Liu</title>
-<meta name="claude:search" content="Minimal white portfolio site for a mechanical design graduate in Richmond, BC. Opens on a steel axial fan in 3D that you can drag to turn, then a portrait, four projects with line drawings, a wall panel demo with sliders, work history, skills and an email contact.">
+<meta name="claude:search" content="Minimal white portfolio site for a mechanical design graduate in Richmond, BC. Opens on a steel axial fan in 3D that you can drag to turn, then a portrait, four projects with site photos and line drawings, a wall panel demo with sliders, work history, skills and an email contact.">
 <meta name="description" content="Leo Liu, B.Sc. Mechanical Engineering. Mechanical design, engineering calculations and project support in Richmond, BC.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <style>
@@ -32,7 +32,7 @@ h1{font-size:clamp(58px,10vw,124px);line-height:1;letter-spacing:-.045em}
 #fan>*{position:absolute;inset:0;width:100%;height:100%}#fan img{object-fit:contain}#fan.on img{display:none}
 .hint{font-size:14px!important;margin-top:14px!important;padding-bottom:clamp(36px,6vw,72px)}
 </style>
-<nav aria-label="Main"><div class="in"><a href="#top">Leo Liu</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main"><div class="in"><a href="#top">Leo Liu</a><a href="#projects">Projects</a><a href="#side" class="ns">Side projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="top"><div class="in"><h1>Leo Liu</h1>
 <p>I design mechanical equipment, run the calculations behind it, and follow it into the shop and onto site.</p>
 <div class="act"><a class="btn" href="#projects">See projects</a><!--cv--><a class="btn o" href="Leo_Liu_Resume.pdf">Resume (PDF)</a><!--/cv--></div></div>
@@ -60,40 +60,39 @@ svg{display:block;width:100%;max-width:700px;height:auto;margin:auto}
 svg text{font:500 16px -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Inter,Arial,sans-serif;fill:var(--mute)}
 .l{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}.w{fill:#fff;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
 .t{fill:none;stroke:var(--ink);stroke-width:.6}.b{fill:none;stroke:var(--br);stroke-width:2;marker-end:url(#a)}svg .bt{fill:var(--br)}
+.ph{padding:0}.ph img{width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:clamp(32px,4vw,56px)}.shots figure{padding:0;margin:0;background:none}.shots img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px}.plan{margin-top:clamp(28px,4vw,56px)}.plan figcaption{text-align:center;margin-top:22px}
+svg .pl text{font-size:46px}svg .d text{fill:var(--br)}.d rect{fill:var(--mist)}
+@media(max-width:700px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,4vw,40px);padding-top:18px;font-size:14px;max-width:700px;margin:auto}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 @media(max-width:700px){.txt{grid-template-columns:minmax(0,1fr)}figure{margin-inline:-20px}}
 </style>
-<section id="projects" class="sec"><div class="in"><div class="head"><h2>Projects</h2><p>Drawings and numbers here are generic samples made for this site, not employer or client documents.</p></div>
+<section id="projects" class="sec"><div class="in"><div class="head"><h2>Projects</h2><p>Site photos come from more than one job. Drawings and numbers are generic samples. Company models and client drawings are not shown.</p></div>
 
-<article><figure><svg viewBox="0 0 480 350" role="img" aria-label="Section through a commercial kitchen showing hood, exhaust duct, roof fan and make-up air">
-<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a7256"/></marker></defs>
-<path class="l" d="M10 330H470M10 92H140M190 92H352M398 92H470M10 104H140M190 104H352M398 104H470"/>
-<path class="w" d="M140 180V72H190V180"/><path class="w" d="M126 72H204L196 40H134zM146 40 154 28H176L184 40z"/>
-<path class="w" d="M70 180H260L272 218H58z"/><path class="t" d="M58 218H272M92 196H238"/>
-<path class="w" d="M80 268H250V330H80zM80 284H250"/><path class="l" d="M98 268v-7h34v7M150 268v-7h34v7M202 268v-7h34v7M100 298h36v22h-36zM148 298h36v22h-36zM196 298h36v22h-36z"/>
-<path class="w" d="M326 44H424V92H326zM352 92H398V160H352zM336 160H414V174H336z"/><path class="t" d="M338 54v28M346 54v28M354 54v28"/>
-<path class="b" d="M115 252Q120 236 136 224"/><path class="b" d="M215 252Q210 236 194 224"/><path class="b" d="M165 170V116"/><path class="b" d="M375 104V146"/><path class="b" d="M350 188Q330 226 286 236"/>
-<text x="214" y="58">Exhaust fan</text><text x="282" y="206">Hood</text><text x="60" y="150">Duct</text><text x="318" y="32">Make-up air</text><text x="264" y="312">Cooking line</text></svg></figure><div class="txt"><div><h3>Commercial kitchen exhaust</h3><div class="at">HL Contracting, 2025 to 2026</div></div>
+<article><figure class="ph"><img src="photos/duct.jpg" width="1600" height="960" alt="Welded steel exhaust duct clamped above a stainless kitchen hood hung on threaded rod"></figure><div class="txt"><div><h3>Commercial kitchen exhaust</h3><div class="at">HL Contracting, 2025 to 2026</div></div>
 <div><p>As project coordinator on commercial interior fit-outs, I went to site regularly with the HVAC tradesman and helped install kitchen hoods and exhaust fans.</p>
-<ul><li>Learned how hood, duct route, roof fan and make-up air have to work as one system.</li><li>Read engineering and architectural drawings and prepared supplementary ones to keep work moving.</li><li>Scheduled the trades around each other and documented scope changes with clients.</li></ul></div></div></article>
+<ul><li>Measured a retail unit on site and drew the floor plan for its new kitchen.</li><li>Learned how hood, welded duct, roof fan and make-up air have to work as one system.</li><li>Read architectural, structural, mechanical and electrical drawing sets.</li><li>Scheduled the trades around each other and documented scope changes with clients.</li></ul></div></div>
+<div class="shots"><figure><img loading="lazy" src="photos/above-hood.jpg" alt="Welded duct and supply plenums on top of a hood"><figcaption>Welded duct and supply plenums above a hood</figcaption></figure><figure><img loading="lazy" src="photos/joint.jpg" alt="Duct flange held with locking pliers"><figcaption>Duct joint clamped before welding</figcaption></figure><figure><img loading="lazy" src="photos/fan.jpg" alt="Upblast exhaust fan on a roof curb"><figcaption>Upblast exhaust fan on its roof curb</figcaption></figure><figure><img loading="lazy" src="photos/makeup-air.jpg" alt="Gas-fired make-up air unit on a roof"><figcaption>Make-up air unit with its gas line</figcaption></figure></div></article>
 
-<article><figure><svg viewBox="0 0 480 350" role="img" aria-label="Simplified section of a spiral freezer with belt tiers, fan and coil"><g id="spiral"></g></svg></figure><div class="txt"><div><h3>Industrial freezer units</h3><div class="at">Food Process Solutions, 2026 to present</div></div>
-<div><p>I draw complete food-processing freezers: spiral, tunnel and fryer lines, on projects above $1M.</p>
+<article><figure><svg viewBox="0 0 480 350" role="img" aria-label="Simplified section of a spiral freezer with belt tiers, fan and coil"><defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a7256"/></marker></defs><g id="spiral"></g></svg></figure><div class="txt"><div><h3>Industrial freezer units</h3><div class="at">Food Process Solutions, 2026 to present</div></div>
+<div><p>I draw complete food-processing freezers: spiral, tunnel and fryer lines.</p>
 <ul><li>Full part, assembly and general arrangement drawings with dozens of sub-assemblies.</li><li>Welded stainless and sheet-metal enclosures, frames and air baffles, sized to the real load and span.</li><li>Sealing, drainage and thermal contraction worked into the details.</li><li>Shop and site visits to find why something does not fit, then correct the drawing.</li></ul></div></div></article>
 
 <article><figure><svg viewBox="0 0 480 325" role="img" aria-label="Sample chart: air cools from minus 30 to minus 34 degrees while refrigerant evaporates at minus 40, giving a log mean temperature difference of 7.8 kelvin"><g id="lmtd"></g></svg></figure><div class="txt"><div><h3>Coil performance calculator</h3><div class="at">Food Process Solutions, 2026</div></div>
 <div><p>An Excel tool for ammonia (R717) pumped coils. Pick a coil, the air entering it and the suction temperature, and it works out the air leaving, the capacity and the refrigerant pressure drop.</p>
-<ul><li>Built from heat transfer and two-phase flow theory, solved by iteration.</li><li>Leaving air temperature came within about 1 K of the vendor's selection software.</li><li>Also built a spreadsheet for belt take-up travel and weight on spiral freezers.</li></ul></div></div></article>
+<ul><li>Built from heat transfer and two-phase flow theory, solved by iteration.</li><li>Results checked against selection software.</li><li>Also built a spreadsheet for belt take-up travel and weight on spiral freezers.</li></ul></div></div></article>
 
-<article><figure><svg viewBox="0 0 480 300" role="img" aria-label="Wall panel that redraws from the sliders"><g id="panel"></g></svg>
-<div class="ctl"><label for="pw">Width <span id="ow"></span><input id="pw" type="range" min="96" max="240" step="6" value="180"></label><label for="ph">Height <span id="oh"></span><input id="ph" type="range" min="90" max="132" step="6" value="114"></label><label for="pn">Doors <span id="on"></span><input id="pn" type="range" min="1" max="4" value="3"></label></div></figure><div class="txt"><div><h3>CAD automation</h3><div class="at">AutoCAD plug-ins and Inventor iLogic, 2026</div></div>
-<div><p>Repeated parts should not be redrawn by hand. I set out the design rules and use AI coding tools to turn them into plug-ins that draw from a few inputs. Move the sliders to try the idea on a sample wall panel.</p>
-<ul><li>Sheet-metal access doors and framed openings in AutoCAD.</li><li>Freezer enclosures and shafts as parametric models in Inventor.</li></ul></div></div></article>
+<article><figure class="plan"><svg viewBox="0 0 480 300" role="img" aria-label="Wall panel that redraws from the sliders"><g id="panel"></g></svg>
+<div class="ctl"><label for="pw">Width <span id="ow"></span><input id="pw" type="range" min="96" max="240" step="6" value="180"></label><label for="ph">Height <span id="oh"></span><input id="ph" type="range" min="90" max="132" step="6" value="114"></label><label for="pn">Doors <span id="on"></span><input id="pn" type="range" min="1" max="4" value="3"></label></div><figcaption>Try the idea: move the sliders and this sample wall panel redraws.</figcaption></figure><div class="txt"><div><h3>Parametric freezer modelling</h3><div class="at">Autodesk Inventor and AutoCAD, 2026</div></div>
+<div><p>Industrial freezers share the same building blocks, but every project has different dimensions. I set out to stop redrawing them: enter the dimensions, and the parts, assembly and constraints are generated.</p>
+<ul><li>Defined the design rules, datums and inputs.</li><li>Directed AI-assisted iLogic code that builds parts and assemblies from those inputs.</li><li>Ran each version in Inventor, checked it against the drawing and refined it round by round.</li><li>Used the same approach for sheet-metal access doors in AutoCAD.</li></ul></div></div>
+</article>
 </div></section>
 
 <style>
-#experience{background:var(--mist)}
+#experience{background:var(--mist)}@media(max-width:560px){nav .ns{display:none}}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(32px,5vw,64px)}.pair figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}.pair svg,.pair img{display:block;width:100%;height:auto;aspect-ratio:1.044;object-fit:contain}@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}.pair figure{margin-inline:-20px}}.cake img{display:block;width:min(100%,760px);height:auto;margin-inline:auto}.ui{margin-top:clamp(32px,5vw,64px)}.ui img{display:block;width:100%;height:auto;border:1px solid var(--hair)}
 .job{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 40px;padding-block:28px;border-top:1px solid var(--hair)}
 .job:first-of-type{margin-top:clamp(36px,5vw,64px)}.job span,.job p{color:var(--mute)}.job b{font-weight:600;font-size:21px;line-height:1.3;display:block;letter-spacing:-.01em}.job p{margin-top:8px;max-width:38em}
 @media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
@@ -103,6 +102,12 @@ dt{font-weight:600;font-size:21px;letter-spacing:-.01em}dd{margin-top:8px;color:
 #contact{border-top:1px solid var(--hair);text-align:center}
 .mail{display:inline-block;margin-top:20px;font-size:clamp(20px,3.2vw,32px);text-decoration-thickness:1px;text-underline-offset:8px;line-height:48px}#contact p{color:var(--mute);margin-top:10px}
 </style>
+<section id="side" class="sec"><div class="in"><div class="head"><h2>Side projects</h2><p>What I build after work to keep learning new skills.</p></div>
+<article><figure class="cake"><img loading="lazy" src="photos/cake.webp" width="1000" height="930" alt="3D render of a pink cake with cream piping, icing drips and a strawberry"></figure><div class="txt"><div><h3>3D cake designer</h3><div class="at">Personal project, 2026</div></div>
+<div><p>A website prototype for a custom cake shop. Customers design their own cake in 3D, turn it around, and finish with a picture they can send as an order.</p>
+<ul><li>Choose the shape, size, icing and decorations.</li><li>Upload a photo or draw by hand, and it becomes raised cream on the cake.</li><li>I set the concept, look and features, and directed AI coding tools to build it.</li><li>New to me: 3D on the web, interface design, and testing a product round by round.</li></ul></div></div>
+<figure class="ui"><img loading="lazy" src="photos/cake-ui.webp" width="1280" height="590" alt="The cake designer screen, with the 3D cake on the left and shape, size, height and board options on the right"><figcaption>The design screen. The prototype is in Chinese and not open to customers yet.</figcaption></figure></article></div></section>
+
 <section id="experience" class="sec"><div class="in"><h2>Experience</h2><div id="jobs"></div></div></section>
 <section id="skills" class="sec"><div class="in"><h2>Skills</h2><dl>
 <div><dt>Design and drafting</dt><dd>AutoCAD, SolidWorks and Inventor. Part, assembly and fabrication drawings, sheet metal, welded stainless, revision control.</dd></div>
