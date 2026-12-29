@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cake Studio, a 3D cake designer</title><meta name="description" content="Design your own cake in 3D: pick a shape, ice it, and turn photos and doodles into piped icing. A portfolio demo by Leo Liu."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light;--ink:#171514;--mute:#6f6a66;--mist:#f5f4f2;--hair:#e3e0dc;--red:#96141f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}html{scroll-padding-top:56px}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;margin:0;text-wrap:balance;overflow-wrap:anywhere}p{margin:0}img{max-width:100%;display:block}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 28px;border:1px solid var(--ink);border-radius:24px;background:#fff;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}.btn:active{opacity:.75}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="home">
+<style>
+.in{max-width:1200px;margin:auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+#home header{position:sticky;top:0;z-index:5;background:#fffffff5;border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top)}
+#home header .in{display:flex;align-items:center;justify-content:space-between;height:54px}#home header a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:600;min-height:44px}#home header img{height:32px;width:auto}
+#home nav{display:flex;gap:28px}#home nav a{font-size:15px;font-weight:400}#home nav a:last-child{font-weight:600}
+.hero{text-align:center;padding-top:clamp(36px,6vw,76px);overflow:hidden}.hero h1{font-size:clamp(40px,7vw,82px)}.hero p{color:var(--mute);font-size:clamp(17px,2vw,22px);margin:16px auto 24px;max-width:36em;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#show{position:relative;height:clamp(380px,58vh,640px);margin-top:4px;touch-action:pan-y;cursor:grab}#show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}#show canvas{position:relative;width:100%;height:100%;display:block}
+@media(max-width:480px){#home nav a:first-child{display:none}}#bar a{white-space:nowrap}
+</style>
+<header><div class="in"><a href="#home"><img src="icon.svg" alt="" width="30" height="32">Cake Studio</a><nav><a href="#works">Samples</a><a href="#design">Start designing</a></nav></div></header>
+<section class="hero"><div class="in"><h1>Design your own cake</h1><p>Pick a shape, ice it, then add photos and doodles. They turn into piped icing.</p><div class="cta"><a class="btn dark" href="#design">Start designing</a><a class="btn" href="#works">See sample cakes</a></div></div>
+<div id="show"><img src="hero.webp" alt="3D render of a pink drip cake with a strawberry" fetchpriority="high"></div></section>
+<style>
+.sec{padding-block:clamp(64px,9vw,128px)}.sec h2{font-size:clamp(32px,4.6vw,56px)}.sec .lead{color:var(--mute);font-size:clamp(17px,1.7vw,21px);margin-top:12px;max-width:38em;text-wrap:pretty}
+.shapes{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.shapes button{width:100%;border:0;padding:0 0 22px;border-radius:24px;background:var(--mist);overflow:hidden}.shapes img{width:100%;height:auto;aspect-ratio:1}.shapes b{font-weight:600;font-size:20px}
+@media(max-width:760px){.shapes{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.shapes b{font-size:18px}}
+</style>
+<section class="sec"><div class="in"><h2>Start with a shape</h2><p class="lead">6, 8 or 10 inches, regular or tall.</p><ul class="shapes" id="shapes"></ul></div></section>
+<style>
+.fin{background:var(--mist)}.fin ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fin img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}.fin h3{font-size:22px;margin:18px 0 4px}.fin p{color:var(--mute)}
+@media(max-width:760px){.fin ul{grid-template-columns:1fr;gap:28px;margin-top:28px}.fin img{aspect-ratio:4/3}}
+</style>
+<section class="sec fin"><div class="in"><h2>Choose the finish</h2><ul>
+<li><img src="f-smooth.webp" alt="Close-up of smooth icing" loading="lazy" width="960" height="1200"><h3>Smooth</h3><p>Clean, and best for doodles and lettering.</p></li>
+<li><img src="f-rough.webp" alt="Close-up of palette knife icing" loading="lazy" width="960" height="1200"><h3>Palette knife</h3><p>Keeps the marks of the knife.</p></li>
+<li><img src="f-coco.webp" alt="Close-up of a coconut finish" loading="lazy" width="960" height="1200"><h3>Coconut</h3><p>A fine layer, like fresh snow.</p></li></ul></div></section>
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}.duo figure{margin:0}.duo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;background:var(--mist)}.duo figcaption{color:var(--mute);font-size:15px;margin-top:12px}
+@media(max-width:760px){.duo{gap:10px;margin-top:28px}.duo img{border-radius:18px}}
+</style>
+<section class="sec"><div class="in"><h2>Photos and doodles become icing</h2><p class="lead">Upload a photo or draw with your finger. The picture gets real thickness and turns with the cake.</p><div class="duo"><figure><img src="cream.webp" alt="A cat picture raised in icing on a round cake" loading="lazy" width="1000" height="1000"><figcaption>A ready-made picture, raised in icing</figcaption></figure><figure><img src="doodle.webp" alt="Two line figures and a message in icing" loading="lazy" width="1000" height="1000"><figcaption>A line doodle with a message on the board</figcaption></figure></div></div></section>
+<style>
+#works{background:var(--mist);overflow:hidden}.wh{display:flex;justify-content:space-between;align-items:end;gap:20px}.arr{display:flex;gap:10px}.arr button{width:44px;height:44px;border-radius:50%;border:0;background:#e6e3df;display:grid;place-items:center}.arr svg{width:18px}
+#gal{list-style:none;margin:36px 0 0;padding:0 max(22px,calc((100vw - 1156px)/2)) 6px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(22px,calc((100vw - 1156px)/2));scrollbar-width:none}#gal::-webkit-scrollbar{display:none}
+#gal li{flex:0 0 min(76vw,400px);scroll-snap-align:start}#gal button{width:100%;padding:0;border:0;border-radius:24px;overflow:hidden;background:#fff;text-align:left}#gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}#gal span{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 18px;font-size:19px;font-weight:600}#gal i{font-style:normal;font-size:15px;font-weight:500;color:var(--red)}
+@media(max-width:760px){.arr{display:none}#gal{margin-top:26px;gap:12px}}
+</style>
+<section class="sec" id="works"><div class="in wh"><div><h2>Sample cakes</h2><p class="lead">Pick one and make it yours.</p></div><div class="arr"><button id="gl" aria-label="Previous"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 3L5 9l6 6"/></svg></button><button id="gr" aria-label="Next"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3l6 6-6 6"/></svg></button></div></div><ul id="gal" tabindex="0" aria-label="Sample cakes"></ul></section>
+<style>
+.how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:40px 0 44px}.how dl div{border-top:1px solid var(--ink);padding-top:18px}.how dt{font-size:22px;font-weight:600}.how dd{margin:6px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--hair);padding-block:28px calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}footer a{color:inherit}footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+@media(max-width:760px){.how dl{grid-template-columns:1fr;gap:26px;margin:28px 0 34px}}
+</style>
+<section class="sec how"><div class="in"><h2>How it works</h2><dl><div><dt>Design</dt><dd>Build the cake on screen and turn it around.</dd></div><div><dt>Check</dt><dd>See the front, top and back, with every choice listed.</dd></div><div><dt>Save</dt><dd>Keep the picture, or come back and change it. Your design is remembered on this device.</dd></div></dl><a class="btn dark" href="#design">Start designing</a></div></section>
+<footer><div class="in"><span>Portfolio demo by <a href="../">Leo Liu</a>. No orders are taken here.</span><span>Photos stay in your browser. <a href="https://github.com/leoliutheme/leoliutheme.github.io/tree/main/cake">Source code</a></span></div></footer>
+</div>
+
+<div id="app" hidden>
+<style>
+#app{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:#fff}
+#bar{display:flex;align-items:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) 14px 6px;border-bottom:1px solid var(--hair)}
+#bar a{display:flex;align-items:center;gap:10px;flex:1;color:inherit;text-decoration:none;font-weight:600;min-height:44px}#bar a img{height:34px;width:auto}#bar button{min-width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}#bar button:disabled{opacity:.25}#bar svg{width:21px}
+#bar #done{background:var(--ink);color:#fff;border-radius:22px;padding:0 22px;height:40px;font-weight:500;margin-left:6px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff 0,#f4f3f1 60%,#e9e7e4 100%)}#stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#wait{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#fff;color:var(--mute);z-index:2}#wait img{width:84px}
+#views{position:absolute;right:12px;top:12px;display:grid;gap:8px}#views button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:#fff;display:grid;place-items:center;font-size:13px;padding:0}#views svg{width:18px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;background:#ffffffeb;border-radius:16px;padding:4px 14px;color:var(--mute);font-size:14px;pointer-events:none}
+#tool{position:absolute;left:10px;right:10px;bottom:10px;margin:auto;max-width:460px;background:#fff;border-radius:20px;box-shadow:0 6px 28px #1715142b;padding:6px 14px;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:0 9px;align-items:center;font-size:14px}
+#tool div{grid-column:1/-1;display:flex;border-top:1px solid var(--hair)}#tool div button{flex:1;min-height:42px;border:0;background:none;font-size:15px;padding:0}#tool #del{color:var(--red)}#tool #ok{font-weight:600}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:36px;background:none;margin:0}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#dcd8d3}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;border:1px solid #cfcac4;box-shadow:0 2px 7px #17151430}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#dcd8d3}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #cfcac4}
+#panel{border-top:1px solid var(--hair);display:grid;grid-template-rows:auto minmax(0,1fr);height:min(43vh,350px)}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--hair);padding-inline:8px}#tabs button{border:0;background:none;min-height:46px;padding:0;font-size:16px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}#tabs [aria-selected=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+#body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 18px calc(22px + env(safe-area-inset-bottom))}
+#body h3{font-weight:500;font-size:14px;line-height:1.4;color:var(--mute);margin:18px 0 8px}#body h3:first-child{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:44px;padding:4px 18px;border:1px solid transparent;border-radius:14px;background:var(--mist);font-size:16px}.chip[aria-pressed=true]{border-color:var(--ink);background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}
+.sw{width:44px;height:44px;border-radius:50%;border:5px solid #fff;padding:0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #17151426}.sw[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}.sw input{position:absolute;top:-10px;left:-10px;width:80px;height:80px;opacity:0;cursor:pointer}.any{background:conic-gradient(#d98,#dc9,#9c9,#9bc,#a9c,#d98)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.tiles button{border:0;border-radius:16px;background:var(--mist);padding:0 0 8px;font-size:14px;overflow:hidden}.tiles img{width:100%;aspect-ratio:1;object-fit:cover}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.big{display:grid;justify-items:center;align-content:center;gap:1px;min-height:74px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;padding:6px}.big span{font-size:13px;font-weight:400;opacity:.8}
+textarea,input[type=text],input[type=date]{width:100%;border:1px solid #cfcac4;border-radius:14px;padding:11px 14px;background:#fff;min-height:48px;resize:none;-webkit-appearance:none;appearance:none}textarea:focus,input:focus{border-color:var(--ink)}
+.wide{width:100%;margin-top:16px}
+@media(min-width:900px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}#bar{grid-column:1/-1}#panel{height:auto;border-top:0;border-left:1px solid var(--hair)}#tool{bottom:22px}#hint{bottom:22px}#body{padding:22px 26px 32px}}
+dialog{border:0;border-radius:26px;padding:0;width:min(94vw,520px);max-height:92vh;color:inherit;background:#fff;box-shadow:0 20px 70px #17151440}dialog::backdrop{background:#17151466}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}dialog .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 22px}dialog .hd h2{font-size:22px}.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--mist);display:grid;place-items:center;padding:0}.x svg{width:14px}
+dialog .bd{overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 24px}dialog label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}dialog canvas{display:block;width:min(100%,300px);aspect-ratio:1;margin:auto;border-radius:20px;touch-action:none;background:var(--mist);cursor:grab}
+.err{color:var(--red);min-height:1.6em;font-size:15px}
+</style>
+<div id="bar"><a href="#home" aria-label="Back to the first page"><img src="icon.svg" alt="" width="32" height="34">Cake designer</a>
+<button id="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 9l5 5M3 9h11a6 6 0 010 12H9"/></svg></button>
+<button id="redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-5 5M21 9H10a6 6 0 000 12h5"/></svg></button><button id="done">Finish</button></div>
+<div id="stage"><div id="hint">Drag to turn, pinch or scroll to zoom</div>
+<div id="views"><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><button data-v="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16"/></svg></button></div>
+<div id="tool" hidden><label for="tsize">Size</label><input type="range" id="tsize" min="0" max="100"><label for="trot">Turn</label><input type="range" id="trot" min="-180" max="180"><div><button id="edit">Edit</button><button id="dup">Copy</button><button id="del">Delete</button><button id="ok">Done</button></div></div>
+<div id="wait"><img src="icon.svg" alt=""><span id="waitt">Preparing the cake</span></div></div>
+<div id="panel"><div id="tabs" role="tablist"></div><div id="body"></div></div>
+</div>
+
+<dialog id="pd" aria-labelledby="pdh"><div class="hd"><h2 id="pdh">Turn a photo into icing</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><div class="bd"><canvas id="pc" width="420" height="420"></canvas><p style="text-align:center;font-size:14px;color:var(--mute);margin-top:8px">Drag the photo to position it</p><div id="pf"></div><button class="btn dark wide" id="pok">Put it on the cake</button></div></dialog>
+<dialog id="dd" aria-labelledby="ddh"><div class="hd"><h2 id="ddh">Draw your own</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><div class="bd"><canvas id="dc" width="600" height="600" style="width:min(100%,360px);cursor:crosshair"></canvas><div id="df"></div><button class="btn dark wide" id="dok" style="margin-top:4px">Put it on the cake</button></div></dialog>
+<dialog id="od" aria-labelledby="odh"><div class="hd"><h2 id="odh">Your cake</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><div class="bd">
+<img id="oi" alt="Your cake from the front, top and back, with its details" style="border:1px solid var(--hair);border-radius:16px;margin:auto;max-height:62vh"><div class="cta" style="margin-top:18px"><button class="btn dark" id="osave">Save picture</button><button class="btn" data-close>Keep editing</button></div><p style="margin-top:14px;font-size:15px;color:var(--mute);text-align:center">This is a demo, so nothing is sent anywhere.</p></div></dialog>
+
+<script src="relief.js"></script><script src="patterns.js"></script><script src="app.js"></script>
+</body></html>
