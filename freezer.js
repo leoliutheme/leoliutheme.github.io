@@ -1,4 +1,4 @@
-// Generic spiral freezer: one set of dimensions drives the 3D model, the drawing and the parts list.
+// Generic spiral freezer: one set of dimensions drives the whole 3D model.
 // Built from textbook layouts for this site. Not an employer design.
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,D2=Math.PI/180;
@@ -7,89 +7,6 @@ const layout=()=>{const N=+$('fN').value,W=+$('fW').value,P=+$('fP').value,r=Mat
  nc=Math.max(2,Math.round(cw/1050)),nr=Math.max(1,Math.round(ch/1050));
  return{N,W,P,r,Ro,Rc,T,y0,xw,zf,zb,top,H,helix,cw,ch,nc,nr,fd:Math.min(cw/nc,ch/nr)*.84,ext:900,L:2*(xw+T),D:zf-zb+2*T,HT:H+2*T,zc:-(Ro+1400),zfan:-(Ro+720),cd:560}};
 const POST=[0,58,98,139,180,221,262,302];
-
-/* ---------- drawing sheet ---------- */
-const sheet=p=>{
-const f=n=>n.toFixed(1),S=Math.min(790/(p.L+2*p.ext+p.D),680/(p.D+p.HT)),o=[];
-const pw=(p.L+2*p.ext)*S,cx=70+58+pw/2,py=112,dz=p.D*S,fy=py+dz+104,fh=p.HT*S,gy=fy+fh; // gy = floor line
-const X=x=>cx+x*S,Z=z=>py+(z-p.zb+p.T)*S,Y=y=>gy-(y+p.T)*S,sx=cx+pw/2+118,U=z=>sx+(p.zf+p.T-z)*S;
-const ln=(c,...a)=>o.push(`<path class="${c}" d="M${a.map(q=>f(q[0])+' '+f(q[1])).join('L')}"/>`),re=(c,x,y,w,h)=>o.push(`<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"/>`),ci=(c,x,y,r)=>o.push(`<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`),
-tx=(x,y,t,c='',a='middle',rot=0)=>o.push(`<text class="${c}" text-anchor="${a}" ${rot?`transform="translate(${f(x)} ${f(y)}) rotate(${rot})"`:`x="${f(x)}" y="${f(y)}"`}>${t}</text>`);
-const dh=(a,b,y,from,t)=>{ln('d',[a,from],[a,y-5]);ln('d',[b,from],[b,y-5]);o.push(`<path class="d ar" d="M${f(a)} ${f(y)}H${f(b)}"/>`);tx((a+b)/2,y-5,t,'dt')};
-const dl=(a,b,y,from,t)=>{ln('d',[a,from],[a,y+5]);ln('d',[b,from],[b,y+5]);o.push(`<path class="d ar" d="M${f(a)} ${f(y)}H${f(b)}"/>`);tx((a+b)/2,y-5,t,'dt')};
-const dv=(a,b,x,from,t,off=-5)=>{const s=x<from?-5:5;ln('d',[from,a],[x+s,a]);ln('d',[from,b],[x+s,b]);o.push(`<path class="d ar" d="M${f(x)} ${f(a)}V${f(b)}"/>`);tx(x+off,(a+b)/2,t,'dt','middle',-90)};
-const bal=(n,x,y,tx0,ty0)=>{ln('d',[x,y],[tx0,ty0]);o.push(`<circle cx="${f(tx0)}" cy="${f(ty0)}" r="2.6" fill="#171514"/>`);ci('w',x,y,13);tx(x,y+5,n,'bn')};
-// border and zones
-re('n',14,14,1572,1007);re('k',38,38,1524,959);
-for(let i=0;i<8;i++){const x=38+i*190.5;if(i){ln('n',[x,14],[x,38]);ln('n',[x,997],[x,1021])}tx(x+95,32,8-i,'z');tx(x+95,1015,8-i,'z')}
-for(let i=0;i<4;i++){const y=38+i*239.75;if(i){ln('n',[14,y],[38,y]);ln('n',[1562,y],[1586,y])}tx(26,y+124,'DCBA'[i],'z');tx(1574,y+124,'DCBA'[i],'z')}
-const wall=(x,y,w,h)=>{re('k',x,y,w,h);re('n',x+p.T*S,y+p.T*S,w-2*p.T*S,h-2*p.T*S)};
-// PLAN
-wall(X(-p.xw-p.T),Z(p.zb-p.T),p.L*S,dz);
-const xe=p.xw+p.T+p.ext;
-for(const z of[p.r,p.Ro]){ln('v',[X(-xe),Z(z)],[X(0),Z(z)]);ln('v',[X(0),Z(z)],[X(xe),Z(z)])}
-ln('v',[X(-xe),Z(p.r)],[X(-xe),Z(p.Ro)]);ln('v',[X(xe),Z(p.r)],[X(xe),Z(p.Ro)]);
-ci('wv',X(0),Z(0),p.Ro*S);ci('v',X(0),Z(0),p.r*S);ci('n',X(0),Z(0),(p.r-60)*S);ci('v',X(0),Z(0),90*S+1);
-for(let i=0;i<6;i++){const a=i*60*D2;ln('n',[X(90*Math.cos(a)),Z(90*Math.sin(a))],[X((p.r-60)*Math.cos(a)),Z((p.r-60)*Math.sin(a))])}
-for(let i=0;i<72;i++){const a=i*5*D2;ln('g',[X(p.r*Math.cos(a)),Z(p.r*Math.sin(a))],[X(p.Ro*Math.cos(a)),Z(p.Ro*Math.sin(a))])}
-for(const a of POST){const q=(p.Ro+70);re('bk',X(q*Math.sin(a*D2))-3,Z(q*Math.cos(a*D2))-3,6,6)}
-re('v',X(-p.cw/2),Z(p.zc-p.cd/2),p.cw*S,p.cd*S);for(let i=1;i<10;i++)ln('g',[X(-p.cw/2),Z(p.zc-p.cd/2+p.cd*i/10)],[X(p.cw/2),Z(p.zc-p.cd/2+p.cd*i/10)]);
-for(let i=0;i<p.nc;i++){const x=(-p.cw/2+p.cw*(i+.5)/p.nc);re('v',X(x-p.fd/2),Z(p.zfan-90),p.fd*S,180*S);re('n',X(x-150),Z(p.zfan-430),300*S,340*S)}
-ln('c',[X(0),Z(p.zb)-34],[X(0),Z(p.zf)+34]);ln('c',[X(-xe)-12,Z(0)],[X(xe)+12,Z(0)]);
-for(const s of[-1,1]){const x=X(s*(xe-420)),y=Z(p.Rc);o.push(`<path class="fl" d="M${f(x-14)} ${f(y)}h20l-3-5 13 5-13 5 3-5"/>`)}
-tx(X(-xe),Z(p.r)-8,'IN','s','start');tx(X(xe),Z(p.r)-8,'OUT','s','end');
-dh(X(-p.xw-p.T),X(p.xw+p.T),py-24,py-4,p.L);dv(Z(p.zb-p.T),Z(p.zf+p.T),X(-xe)-22,X(-p.xw-p.T)-4,p.D);
-{const a=-35*D2,ex=X(p.Ro*Math.cos(a)),ey=Z(p.Ro*Math.sin(a));o.push(`<path class="d ar1" d="M${f(X(0))} ${f(Z(0))}L${f(ex)} ${f(ey)}"/>`);tx((X(0)+ex)/2+2,(Z(0)+ey)/2-6,'R'+p.Ro,'dt','middle',-35)}
-// FRONT, front panel omitted
-wall(X(-p.xw-p.T),fy,p.L*S,fh);
-ln('v',[X(-p.r+30),Y(p.y0-250)],[X(-p.r+30),Y(p.top+250)],[X(p.r-30),Y(p.top+250)],[X(p.r-30),Y(p.y0-250)],[X(-p.r+30),Y(p.y0-250)]);
-for(let i=1;i<18;i++){const x=(p.r-30)*Math.sin((-90+i*10)*D2);ln('g',[X(x),Y(p.y0-250)],[X(x),Y(p.top+250)])}
-re('v',X(-90),Y(p.y0-250),180*S,(p.y0-250)*S);re('v',X(-260),Y(330),520*S,330*S);
-for(let k=0;k<=p.N;k++){const a=[],b=[];for(let t=-90;t<=90;t+=6){const u=k+t/360;if(u<0||u>p.N)continue;const x=X(p.Ro*Math.sin(t*D2)),y=p.y0+p.P*u;a.push([x,Y(y)]);b.push([x,Y(y-30)])}if(a.length>1)o.push(`<path class="blt" d="M${a.concat(b.reverse()).map(q=>f(q[0])+' '+f(q[1])).join('L')}z"/>`)}
-for(const a of POST)if(Math.cos(a*D2)>-.1){const x=(p.Ro+70)*Math.sin(a*D2);re('w2',X(x-32),Y(p.H-80),64*S,(p.H-80)*S)}
-for(const[s,y]of[[-1,p.y0],[1,p.top]]){const a=X(s*xe),b=X(s*p.Ro*.0);re('blt',Math.min(a,b),Y(y),Math.abs(a-b),Math.max(2.5,45*S));const l=X(s*(xe-120));ln('v',[l,Y(y-45)],[l,Y(-p.T)])}
-ln('c',[X(0),fy-26],[X(0),gy+20]);
-dv(Y(p.H+p.T),Y(-p.T),X(-xe)-22,X(-p.xw-p.T)-4,p.HT);dl(X(-p.Ro),X(p.Ro),gy+34,gy+4,'Ø'+2*p.Ro);
-{const x=X(xe)+16;dv(Y(p.top),Y(p.y0),x,X(xe)+3,p.top-p.y0)}
-// SIDE section
-wall(sx,fy,dz,fh);
-for(let k=0;k<=p.N;k++)for(const s of[1,-1]){const u=k+(s>0?0:.5);if(u>p.N)continue;const y=p.y0+p.P*u,a=U(s*p.r),b=U(s*p.Ro);re('bk2',Math.min(a,b),Y(y),Math.abs(a-b),Math.max(1.8,30*S))}
-for(const s of[1,-1]){re('w2',U(s*(p.r-30))-1.5,Y(p.top+250),3,(p.top+500-p.y0)*S);re('w2',U(s*(p.Ro+70))-2,Y(p.H-80),4,(p.H-80)*S)}
-re('v',U(90),Y(p.y0-250),180*S,(p.y0-250)*S);re('v',U(260),Y(330),520*S,330*S);
-const cy0=p.y0-125;re('v',U(p.zc+p.cd/2),Y(cy0+p.ch),p.cd*S,p.ch*S);for(let i=1;i<10;i++)ln('g',[U(p.zc+p.cd/2-p.cd*i/10),Y(cy0+p.ch)],[U(p.zc+p.cd/2-p.cd*i/10),Y(cy0)]);
-for(let j=0;j<p.nr;j++){const y=cy0+p.ch*(j+.5)/p.nr;re('v',U(p.zfan+90),Y(y+p.fd/2),180*S,p.fd*S);re('n',U(p.zfan-90),Y(y+150),340*S,300*S);const a=U(p.zfan+140);o.push(`<path class="fl" d="M${f(a)} ${f(Y(y))}h-24l3-5-13 5 13 5-3-5"/>`)}
-ln('c',[U(0),fy-26],[U(0),gy+20]);
-dl(U(p.zf+p.T),U(p.zb-p.T),gy+34,gy+4,p.D);
-{const y=p.y0+p.P*Math.max(1,p.N-3),x=U(p.r-30)+30;dv(Y(y+p.P),Y(y),x,U(p.r-30)+3,p.P,18)}
-// ISOMETRIC
-{const bx=sx+dz/2,q=Math.min(dz*.92/((p.L+p.D)*.866),(dz-30)/((p.L+p.D)*.5+p.HT)),mz=(p.zf+p.zb)/2,I=(x,y,z)=>[bx+(x-(z-mz))*.866*q,py+dz/2+16+((x+(z-mz))*.5-(y-p.H/2))*q];
-const a=p.xw+p.T,b=p.zf+p.T,c=p.zb-p.T,d=-p.T,e=p.H+p.T;
-ln('v',I(-a,d,b),I(-a,e,b),I(-a,e,c),I(a,e,c),I(a,d,c),I(a,d,b),I(-a,d,b));ln('g',I(-a,d,b),I(-a,d,c),I(a,d,c));ln('g',I(-a,d,c),I(-a,e,c));
-const m=[I(-p.cw/2,cy0,p.zc),I(p.cw/2,cy0,p.zc),I(p.cw/2,cy0+p.ch,p.zc),I(-p.cw/2,cy0+p.ch,p.zc)];o.push(`<path class="w2" d="M${m.map(z=>f(z[0])+' '+f(z[1])).join('L')}z"/>`);
-for(let i=1;i<14;i++){const x=-p.cw/2+p.cw*i/14;ln('g',I(x,cy0,p.zc),I(x,cy0+p.ch,p.zc))}
-const R=(u,r)=>I(r*Math.sin(u*TAU),p.y0+p.P*u,r*Math.cos(u*TAU));
-for(let k=0;k<p.N;k++){const A=[],B=[];for(let i=0;i<=48;i++){A.push(R(k+i/48,p.Ro));B.push(R(k+i/48,p.r))}o.push(`<path class="blt3" d="M${A.concat(B.reverse()).map(z=>f(z[0])+' '+f(z[1])).join('L')}z"/>`)}
-for(const[s,y]of[[-1,p.y0],[1,p.top]]){const w=[I(0,y,p.r),I(s*xe,y,p.r),I(s*xe,y,p.Ro),I(0,y,p.Ro)];o.push(`<path class="blt3" d="M${w.map(z=>f(z[0])+' '+f(z[1])).join('L')}z"/>`)}
-ln('v',I(a,e,c),I(a,e,b),I(-a,e,b));ln('v',I(a,e,b),I(a,d,b));}
-// view titles
-const vt=(x,y,t,u)=>{tx(x,y,t,'vt');tx(x,y+17,u,'s')};
-vt(cx,Z(p.zf+p.T)+30,'PLAN','ROOF OMITTED');vt(cx,gy+58,'FRONT','FRONT PANELS OMITTED');vt(sx+dz/2,gy+58,'SIDE SECTION','THROUGH DRUM CENTRE');tx(sx+dz/2,Z(p.zf+p.T)+30,'ISOMETRIC','vt');
-// balloons
-bal(1,X(p.xw)+34,Z(p.zb)+4,X(p.xw+p.T/2),Z(p.zb)+34);bal(6,X(-p.xw)-32,Z(p.zc),X(-p.cw/2)+8,Z(p.zc));bal(7,X(-p.xw)-32,Z(p.zfan)+12,X(-p.cw/2+p.cw*.5/p.nc)-8,Z(p.zfan));bal(8,X(-xe)+22,Z(p.Ro)+30,X(-xe)+36,Z(p.Rc)+10);
-bal(2,U(p.zf)-28,Y(p.top+250)-22,U(p.r-30),Y(p.top+190));bal(4,U(-p.Ro)+30,gy-13,U(-p.Ro-70),Y(260));bal(9,U(p.zf)-28,gy-12,U(200),Y(170));bal(3,U(p.zf)-28,Y(p.y0+p.P),U((p.r+p.Ro)/2),Y(p.y0+p.P));
-// parts list
-const bx=1112,row=(y,a,h)=>{let x=bx;[38,232,100,68].forEach((w,i)=>{tx(i==3?x+w-10:x+10,y+19,a[i],h?'bh':'bt',i==3?'end':'start');x+=w});ln('n',[bx,y+27],[bx+438,y+27])};
-const bom=[['1','Insulated enclosure, '+p.T+' mm','PU / stainless','1'],['2','Drum cage Ø'+2*(p.r-30),'304 SS','1'],['3','Belt, '+p.W+' mm wide','304 SS',(p.helix/1000).toFixed(0)+' m'],['4','Support post','304 SS',POST.length],['5','Belt support arm','304 SS',POST.length*p.N],['6','Evaporator coil','SS tube / Al fin','1'],['7','Axial fan Ø'+Math.round(p.fd/10)*10,'Aluminum',p.nc*p.nr],['8','Infeed and outfeed conveyor','304 SS','2'],['9','Drum drive','Gearmotor','1']];
-re('k',bx,58,438,28+27*9);row(58,['No.','Description','Material','Qty'],1);bom.forEach((b,i)=>row(85+i*27,b));
-tx(bx,372,'NOTES','bh','start');['1. All dimensions in millimetres.','2. Third-angle projection.','3. Low-tension spiral, product travels upward.','4. Air path: coil, fans, belt stack, return to coil.','5. Panels omitted for clarity as noted.'].forEach((t,i)=>tx(bx,396+i*22,t,'bt','start'));
-{const y=528;tx(bx,y,'BASIS','bh','start');[['Tiers',p.N],['Tier pitch',p.P+' mm'],['Belt in spiral',(p.helix/1000).toFixed(1)+' m'],['Belt area',(p.helix*p.W/1e6).toFixed(1)+' m²'],['Time at 6 m/min',(p.helix/6000).toFixed(1)+' min']].forEach((r,i)=>{tx(bx,y+24+i*22,r[0],'bt','start');tx(bx+230,y+24+i*22,r[1],'bt','end')})}
-// title block
-{const y=826;re('k',bx,y,450,171);ln('n',[bx,y+66],[bx+450,y+66]);ln('n',[bx,y+120],[bx+450,y+120]);ln('n',[bx+150,y+66],[bx+150,y+171]);ln('n',[bx+300,y+66],[bx+300,y+171]);
-tx(bx+14,y+30,'SPIRAL FREEZER','tt','start');tx(bx+14,y+53,'General arrangement, sample drawing','bt','start');
-const c=(i,j,a,b)=>{tx(bx+12+i*150,y+66+j*54+18,a,'s','start');tx(bx+12+i*150,y+66+j*54+40,b,'bh','start')};
-c(0,0,'PROJECT','Portfolio sample');c(1,0,'SCALE','1 : '+Math.round(1/(S*.54))+' (D)');c(2,0,'SHEET','1 of 1');c(0,1,'DWG NO.','LL-001');c(1,1,'UNITS','mm');tx(bx+312,y+138,'PROJECTION','s','start');
-o.push(`<path class="v" d="M${bx+330} ${y+150}l22 -4v18l-22 -4z"/>`);ci('v',bx+376,y+155,9);ci('v',bx+376,y+155,5)}
-return`<svg viewBox="0 0 1600 1035" role="img" aria-label="General arrangement drawing of a generic spiral freezer with plan, front, side section and isometric views, a parts list and a title block"><defs><marker id="da" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="9" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 3 0 6z" fill="#171514"/></marker></defs>${o.join('')}</svg>`};
 
 /* ---------- 3D ---------- */
 const box=$('spin'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let P3=null;
@@ -181,7 +98,7 @@ cam.position.set(-Math.sin(a)*Math.cos(rx)*dist,ty+Math.sin(rx)*dist,tz+Math.cos
 requestAnimationFrame(draw);return build};
 
 let rebuild=null,due=0;
-const upd=()=>{due=0;const p=layout();$('oN').textContent=p.N;$('oW').textContent=p.W+' mm';$('oP').textContent=p.P+' mm';$('sheet').innerHTML=sheet(p);
+const upd=()=>{due=0;const p=layout();$('oN').textContent=p.N;$('oW').textContent=p.W+' mm';$('oP').textContent=p.P+' mm';
 $('fs').innerHTML=[['Enclosure L × W × H, m',[p.L,p.D,p.HT].map(v=>(v/1000).toFixed(1)).join(' × ')],['Belt in the spiral',(p.helix/1000).toFixed(0)+' m'],['Time inside at 6 m/min',(p.helix/6000).toFixed(0)+' min'],['Parts in the belt support',POST.length*(p.N+1)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
 if(rebuild)rebuild(p)};
 for(const i of['fN','fW','fP'])$(i).addEventListener('input',()=>{due||(due=requestAnimationFrame(upd))});

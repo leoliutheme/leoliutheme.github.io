@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Leo Liu</title>
-<meta name="claude:search" content="Minimal white portfolio site for a mechanical design graduate in Richmond, BC. Has a 3D spiral freezer you can turn and explode, a general arrangement drawing that rebuilds from sliders, a working ammonia coil calculator, kitchen exhaust site photos, work history and an email contact.">
+<meta name="claude:search" content="Minimal white portfolio site for a mechanical design graduate in Richmond, BC. Has a 3D spiral freezer you can turn and explode, a working ammonia coil calculator, kitchen exhaust site photos, work history and an email contact.">
 <meta name="description" content="Leo Liu, B.Sc. Mechanical Engineering. Mechanical design, engineering calculations and project support in Richmond, BC.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <style>
@@ -69,16 +69,15 @@ svg .pl text{font-size:46px}svg .d text{fill:var(--br)}.d rect{fill:var(--mist)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 @media(max-width:700px){.txt{grid-template-columns:minmax(0,1fr)}figure{margin-inline:-20px}}
 </style>
-<section id="projects" class="sec"><div class="in"><div class="head"><h2>Projects</h2><p>The model, drawing and calculator below are generic samples you can operate. Site photos come from more than one job. No company models or client drawings are shown.</p></div>
+<section id="projects" class="sec"><div class="in"><div class="head"><h2>Projects</h2><p>The model and calculator below are generic samples you can operate. Site photos come from more than one job. No company models or client drawings are shown.</p></div>
 
 <article><figure class="v3"><div class="bar" role="group" aria-label="View"><button data-m="inside" aria-pressed="true">Inside</button><button data-m="outside" aria-pressed="false">Outside</button><button data-m="apart" aria-pressed="false">Exploded</button></div>
-<div id="spin" tabindex="0" role="img" aria-label="3D model of a generic spiral freezer. Drag or use the arrow keys to turn it."><p class="nof">The 3D model needs WebGL. The drawing below shows the same unit.</p></div>
+<div id="spin" tabindex="0" role="img" aria-label="3D model of a generic spiral freezer. Drag or use the arrow keys to turn it."><p class="nof">The 3D model needs WebGL, which this browser has turned off.</p></div>
 <div class="ctl"><label for="fN">Belt tiers <span id="oN"></span><input id="fN" type="range" min="8" max="24" step="1" value="14"></label><label for="fW">Belt width <span id="oW"></span><input id="fW" type="range" min="400" max="900" step="50" value="600"></label><label for="fP">Tier pitch <span id="oP"></span><input id="fP" type="range" min="70" max="140" step="10" value="100"></label></div><div class="st" id="fs"></div>
-<figcaption>Drag to turn. Move a slider and the model, the drawing and the parts list all rebuild. Generic unit modelled for this site, not a company design.</figcaption></figure>
+<figcaption>Drag to turn. Move a slider and the whole model rebuilds. Generic unit modelled for this site, not a company design.</figcaption></figure>
 <div class="txt"><div><h3>Industrial spiral freezers</h3><div class="at">Food Process Solutions, 2026 to present</div></div>
 <div><p>I draw complete food-processing freezers: spiral, tunnel and fryer lines. Product rides a belt up through stacked tiers while fans pull cold air off the coil and across it.</p>
 <ul><li>Full part, assembly and general arrangement drawings with dozens of sub-assemblies.</li><li>Welded stainless and sheet-metal enclosures, frames and air baffles, sized to the real load and span.</li><li>Sealing, drainage and thermal contraction worked into the details.</li><li>Shop and site visits to find why something does not fit, then correct the drawing.</li></ul></div></div>
-<figure class="sheet"><div id="sheet" tabindex="0" role="region" aria-label="General arrangement drawing, scrolls sideways"></div><figcaption>Sample general arrangement, generated live from the same dimensions as the model above.<span class="sm"> Swipe sideways to see the whole sheet.</span></figcaption></figure>
 <div class="txt"><div><h3>Drawn once, reused on every job</h3><div class="at">Inventor iLogic and AutoCAD, 2026</div></div>
 <div><p>Freezers share the same building blocks, but every project has different dimensions. I set out to stop redrawing them: enter the dimensions, and the parts, assembly and constraints are generated.</p>
 <ul><li>Defined the design rules, datums and inputs.</li><li>Directed AI-assisted iLogic code that builds parts and assemblies from those inputs.</li><li>Ran each version in Inventor, checked it against the drawing and refined it round by round.</li><li>Used the same approach for sheet-metal access doors in AutoCAD.</li></ul></div></div></article>
@@ -112,10 +111,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .v3 .ctl,.v3 .st,.v3>figcaption{margin-inline:clamp(16px,5vw,64px)}.v3 .ctl{margin-top:8px}
 .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:1px solid #d3cfca;border-bottom:1px solid #d3cfca}.st div{padding:16px 14px}.st div+div{border-left:1px solid #d3cfca}.st div:first-child{padding-left:0}.st span{display:block;color:var(--mute);font-size:14px;line-height:1.35}.st b{display:block;font-weight:600;font-size:clamp(20px,2.3vw,27px);letter-spacing:-.02em;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.st div:nth-child(odd){border-left:0;padding-left:0}.st div:nth-child(n+3){border-top:1px solid #d3cfca}}
-.sheet{margin-top:clamp(32px,5vw,64px);padding:clamp(10px,2vw,24px)}#sheet{overflow-x:auto;background:#fff}#sheet svg{max-width:none;min-width:1160px;width:100%}@media(min-width:1000px){.sheet{width:min(1480px,100vw - 64px);margin-left:calc(50% - min(740px,50vw - 32px))}#sheet svg{min-width:0}}.sheet figcaption,.calc>figcaption,.v3>figcaption{margin-top:16px}
-#sheet text{font-size:15.5px;fill:#171514;font-weight:400}#sheet .dt{font-size:16px}#sheet .bh{font-weight:600}#sheet .s{font-size:13px;fill:#6f6a66}#sheet .z{font-size:12px;fill:#6f6a66}#sheet .vt{font-size:17px;font-weight:600}#sheet .tt{font-size:22px;font-weight:600}#sheet .bn{font-size:15px;font-weight:600}
-#sheet path,#sheet rect,#sheet circle{vector-effect:none}#sheet .k,#sheet .n,#sheet .v,#sheet .g,#sheet .d,#sheet .c{fill:none;stroke:#171514}#sheet .k{stroke-width:2}#sheet .n{stroke-width:.7}#sheet .v{stroke-width:1.1}#sheet .g{stroke-width:.35}#sheet .d{stroke-width:.7}#sheet .c{stroke:#8a7256;stroke-width:.8;stroke-dasharray:16 4 4 4}#sheet .ar{marker-start:url(#da);marker-end:url(#da)}#sheet .ar1{marker-end:url(#da)}
-#sheet .w,#sheet .w2,#sheet .wv{fill:#fff;stroke:#171514;stroke-width:1}#sheet .w2{stroke-width:.8}#sheet .bk,#sheet .bk2{fill:#171514;stroke:none}#sheet .blt{fill:#fff;stroke:#171514;stroke-width:.7}#sheet .blt3{fill:#fff;stroke:#171514;stroke-width:.55}#sheet .fl{fill:#8a7256;stroke:#8a7256;stroke-width:1.4}
+.calc>figcaption,.v3>figcaption{margin-top:16px}
 .ctl.five{grid-template-columns:repeat(5,minmax(0,1fr));margin:0;max-width:none}@media(max-width:900px){.ctl.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:36px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}.two h4{margin:0 0 12px;font-size:16px;font-weight:600}.two text{font-size:14px}.two .hv{font-size:17px;font-weight:600;fill:var(--ink)}
 .gr{fill:none;stroke:#171514;stroke-width:.6;opacity:.18}.ax{fill:none;stroke:#171514;stroke-width:1}.cu{fill:none;stroke:#171514;stroke-width:2.4;stroke-linejoin:round}.cu.br{stroke:#8a7256}.dr{fill:none;stroke:#8a7256;stroke-width:1;stroke-dasharray:4 4}
