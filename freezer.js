@@ -17,7 +17,7 @@ const ln=(c,...a)=>o.push(`<path class="${c}" d="M${a.map(q=>f(q[0])+' '+f(q[1])
 tx=(x,y,t,c='',a='middle',rot=0)=>o.push(`<text class="${c}" text-anchor="${a}" ${rot?`transform="translate(${f(x)} ${f(y)}) rotate(${rot})"`:`x="${f(x)}" y="${f(y)}"`}>${t}</text>`);
 const dh=(a,b,y,from,t)=>{ln('d',[a,from],[a,y-5]);ln('d',[b,from],[b,y-5]);o.push(`<path class="d ar" d="M${f(a)} ${f(y)}H${f(b)}"/>`);tx((a+b)/2,y-5,t,'dt')};
 const dl=(a,b,y,from,t)=>{ln('d',[a,from],[a,y+5]);ln('d',[b,from],[b,y+5]);o.push(`<path class="d ar" d="M${f(a)} ${f(y)}H${f(b)}"/>`);tx((a+b)/2,y-5,t,'dt')};
-const dv=(a,b,x,from,t,o=-5)=>{const s=x<from?-5:5;ln('d',[from,a],[x+s,a]);ln('d',[from,b],[x+s,b]);o.push(`<path class="d ar" d="M${f(x)} ${f(a)}V${f(b)}"/>`);tx(x+o,(a+b)/2,t,'dt','middle',-90)};
+const dv=(a,b,x,from,t,off=-5)=>{const s=x<from?-5:5;ln('d',[from,a],[x+s,a]);ln('d',[from,b],[x+s,b]);o.push(`<path class="d ar" d="M${f(x)} ${f(a)}V${f(b)}"/>`);tx(x+off,(a+b)/2,t,'dt','middle',-90)};
 const bal=(n,x,y,tx0,ty0)=>{ln('d',[x,y],[tx0,ty0]);o.push(`<circle cx="${f(tx0)}" cy="${f(ty0)}" r="2.6" fill="#171514"/>`);ci('w',x,y,13);tx(x,y+5,n,'bn')};
 // border and zones
 re('n',14,14,1572,1007);re('k',38,38,1524,959);
