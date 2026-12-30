@@ -83,8 +83,8 @@ for(const n of['roof','front','right','left','back']){const v=cur[n],o=g[n];o.vi
 for(const b of document.querySelectorAll('[data-m]'))b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b));busy=true;dirty=true});
 box.prepend(ren.domElement);const size=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};
 box.addEventListener('pointerdown',e=>{on=true;px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
-box.addEventListener('pointermove',e=>{if(!on)return;vy=-(e.clientX-px)*.006;ry+=vy;rx=Math.max(-.05,Math.min(1.35,rx+(e.clientY-py)*.005));px=e.clientX;py=e.clientY;dirty=true});for(const n of['pointerup','pointercancel'])box.addEventListener(n,()=>on=false);
-box.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){ry+=k[0];rx=Math.max(-.05,Math.min(1.35,rx+k[1]));dirty=true;e.preventDefault()}});
+box.addEventListener('pointermove',e=>{if(!on)return;vy=(e.clientX-px)*.006;ry+=vy;rx=Math.max(-.05,Math.min(1.35,rx-(e.clientY-py)*.005));px=e.clientX;py=e.clientY;dirty=true});for(const n of['pointerup','pointercancel'])box.addEventListener(n,()=>on=false);
+box.addEventListener('keydown',e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){ry+=k[0];rx=Math.max(-.05,Math.min(1.35,rx+k[1]));dirty=true;e.preventDefault()}});
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
 build(layout());new ResizeObserver(size).observe(box);size();
 const draw=n=>{requestAnimationFrame(draw);if(!vis||document.hidden){last=n;return}const d=Math.min(.05,(n-last)/1000);last=n;tm+=d;
